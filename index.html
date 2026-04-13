@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>The Break Up Game 💔</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💔</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#root{min-height:100vh;min-height:100dvh}
+body{background:#09090b;overflow-x:hidden}
+
+.root{min-height:100vh;min-height:100dvh;background:#09090b;color:#e8e8e8;font-family:'Outfit',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.scr{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:20px;position:relative}
+.center{justify-content:center}
+.fade-up{animation:up .45s ease both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.12)}}
+
+.glow{position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:460px;height:460px;background:radial-gradient(circle,rgba(255,45,85,.13)0%,transparent 70%);pointer-events:none}
+.logo{font-size:48px;margin-bottom:10px;text-align:center}
+.ttl{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,10vw,4rem);font-weight:800;line-height:1;letter-spacing:-1px;text-align:center;background:linear-gradient(135deg,#FF2D55,#FF6B6B,#FF9500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.line{width:56px;height:3px;margin:16px auto;background:linear-gradient(90deg,#FF2D55,#FF9500);border-radius:2px}
+.tag{font-size:12px;font-weight:600;color:#777;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;text-align:center}
+.sub{font-size:13px;color:#555;line-height:1.7;max-width:300px;margin:0 auto 28px;text-align:center}
+.btn-main{display:inline-flex;align-items:center;gap:10px;padding:15px 44px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;border:none;border-radius:60px;color:#fff;background:linear-gradient(135deg,#FF2D55,#D6144B);cursor:pointer;box-shadow:0 4px 28px rgba(255,45,85,.28);transition:transform .12s}
+.btn-main:active{transform:scale(.95)}
+.steps{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:30px;flex-wrap:wrap}
+.stp{display:flex;align-items:center;gap:5px;font-size:11px;color:#666;background:rgba(255,255,255,.03);padding:5px 11px;border-radius:14px}
+.stp b{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,45,85,.12);color:#FF2D55;font-size:10px}
+.arr{color:#333;font-size:12px}
+
+.topbar{position:fixed;top:0;left:0;right:0;padding:14px 18px 10px;display:flex;align-items:center;gap:12px;z-index:10;background:linear-gradient(#09090b 50%,transparent)}
+.prog{flex:1;height:3px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.progf{height:100%;border-radius:3px;transition:width .4s}
+.qn{font-size:13px;font-weight:700;color:#fff}
+.qd{color:#444;font-weight:400}
+
+.tmr{position:relative;width:108px;height:108px;margin-bottom:16px}
+.tmr-svg{width:100%;height:100%}
+.arc{transition:stroke-dashoffset .3s linear,stroke .3s}
+.tmr-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#fff}
+.red{color:#FF3B30!important;animation:pulse .45s infinite alternate}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:18px;border:1px solid;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+
+.qcard{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:26px 22px;max-width:370px;width:100%;text-align:center}
+.qtxt{font-size:clamp(1rem,4.2vw,1.22rem);font-weight:500;line-height:1.5;color:#eee}
+.abtn{display:flex;gap:12px;margin-top:24px}
+.by,.bn{display:flex;align-items:center;gap:7px;padding:13px 32px;font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;border-radius:50px;cursor:pointer;transition:transform .1s;border:2px solid}
+.by{border-color:#34C759;color:#34C759;background:rgba(52,199,89,.05)}
+.bn{border-color:#FF3B30;color:#FF3B30;background:rgba(255,59,48,.05)}
+.by:active,.bn:active{transform:scale(.93)}
+.by:disabled,.bn:disabled{opacity:.25;pointer-events:none}
+.skip{margin-top:14px;padding:9px 22px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;border:1px solid #2a2a2a;border-radius:24px;color:#777;background:transparent;cursor:pointer;animation:up .25s ease}
+.locked{margin-top:14px;font-size:13px;font-weight:600;color:#444;letter-spacing:2px;animation:pop .25s ease}
+
+.rcard{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:30px 24px;max-width:370px;width:100%;text-align:center;margin-bottom:8px}
+.rqtxt{font-size:clamp(.95rem,4vw,1.15rem);font-weight:500;line-height:1.5;color:#bbb;margin-bottom:16px}
+.rdiv{width:40px;height:3px;margin:0 auto 16px;border-radius:2px;opacity:.5}
+.rans{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;letter-spacing:4px;padding:12px;border-radius:12px;animation:pop .35s ease both}
+.ry{color:#34C759;background:rgba(52,199,89,.08)}
+.rn{color:#FF3B30;background:rgba(255,59,48,.08)}
+.rs{color:#555;background:rgba(255,255,255,.03)}
+.rtip{font-size:12px;color:#666;margin:16px 0 24px;letter-spacing:.5px}
+
+.done-scr{padding-top:36px;min-height:auto;align-items:center}
+.done-t{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-top:6px;background:linear-gradient(135deg,#FF2D55,#FF9500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.done-s{font-size:13px;color:#666;margin:4px 0 18px}
+.chips{display:flex;gap:8px;justify-content:center;margin-bottom:20px}
+.chip{padding:5px 14px;border-radius:16px;font-size:12px;font-weight:700}
+.cy{background:rgba(52,199,89,.08);color:#34C759}
+.cn{background:rgba(255,59,48,.08);color:#FF3B30}
+.cs{background:rgba(255,255,255,.03);color:#555}
+
+.recap{width:100%;display:flex;flex-direction:column;gap:6px}
+.recap-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:rgba(255,255,255,.02);border-radius:10px;border:1px solid rgba(255,255,255,.04)}
+.recap-n{font-size:11px;font-weight:700;color:#444;min-width:20px}
+.recap-e{font-size:14px}
+.recap-q{flex:1;font-size:12px;color:#999;line-height:1.4;text-align:left}
+.recap-a{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:2px;padding:3px 10px;border-radius:8px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+const QUESTIONS = [
+  { id:1, text:"Have you ever faked an orgasm?", cat:"spicy" },
+  { id:2, text:"Do you think you are funnier than your partner?", cat:"fun" },
+  { id:3, text:"Do you think you're better looking than your partner?", cat:"fun" },
+  { id:4, text:"Do you think you've slept with more people than your partner?", cat:"spicy" },
+  { id:5, text:"Do any of your friends or family think you shouldn't be together?", cat:"deep" },
+  { id:6, text:"Do you feel like you give more affection than you get?", cat:"deep" },
+  { id:7, text:"Are there things your partner could do to improve in the bedroom?", cat:"spicy" },
+  { id:8, text:"Have you ever missed being single?", cat:"deep" },
+  { id:9, text:"Do you want kids?", cat:"deep" },
+  { id:10, text:"Have you ever looked through your partner's phone without them knowing?", cat:"spicy" },
+  { id:11, text:"Is there someone else who has a crush on you right now?", cat:"fun" },
+  { id:12, text:"Is there a secret you've been wanting to tell your partner?", cat:"deep" },
+  { id:13, text:"Do you fully trust your partner?", cat:"deep" },
+  { id:14, text:"Is there something about your relationship that worries you?", cat:"deep" },
+  { id:15, text:"Have you ever been attracted to one of your partner's friends?", cat:"spicy" },
+  { id:16, text:"If your partner moved away cross country, would you go with them?", cat:"deep" },
+  { id:17, text:"Do the differences in your personality get in the way of a future together?", cat:"deep" },
+  { id:18, text:"Do you have any kinks or desires you haven't told your partner?", cat:"spicy" },
+  { id:19, text:"Do you have any risqué photos on your phone or the cloud?", cat:"spicy" },
+  { id:20, text:"If your partner was okay with it, would you sleep with other people?", cat:"spicy" },
+  { id:21, text:"If your partner cheated on you, would you stay with them?", cat:"deep" },
+  { id:22, text:"Knowing all of this, is it healthy to stay together?", cat:"final" },
+  { id:23, text:"Do you think this is your forever partner?", cat:"final" },
+  { id:24, text:"Do you see yourself marrying this person?", cat:"final" },
+];
+
+const CAT = {
+  spicy:{ emoji:"🌶️", label:"Spicy", color:"#FF3B30" },
+  fun:{ emoji:"😂", label:"Fun", color:"#FF9500" },
+  deep:{ emoji:"💭", label:"Deep", color:"#AF52DE" },
+  final:{ emoji:"💍", label:"Final", color:"#FF2D55" },
+};
+
+const T = 15;
+
+function App() {
+  const [phase, setPhase] = useState("home");
+  const [qi, setQi] = useState(0);
+  const [answers, setAnswers] = useState([]);
+  const [currentAns, setCurrentAns] = useState(null);
+  const [timer, setTimer] = useState(T);
+  const [running, setRunning] = useState(false);
+  const tRef = useRef(null);
+  const aRef = useRef(null);
+
+  const beep = useCallback((f=880, d=0.1) => {
+    try {
+      if(!aRef.current) aRef.current = new (window.AudioContext||window.webkitAudioContext)();
+      const c=aRef.current, o=c.createOscillator(), g=c.createGain();
+      o.connect(g); g.connect(c.destination);
+      o.frequency.value=f; g.gain.value=0.12;
+      o.start(); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+d);
+      o.stop(c.currentTime+d);
+    } catch(e){}
+  }, []);
+
+  useEffect(() => {
+    if(running && timer > 0) {
+      tRef.current = setInterval(() => {
+        setTimer(t => {
+          if(t<=4 && t>1) beep(800, 0.08);
+          if(t<=1){ beep(1200, 0.2); setRunning(false); return 0; }
+          return t-1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(tRef.current);
+  }, [running, timer, beep]);
+
+  const startGame = () => {
+    setPhase("question"); setQi(0); setAnswers([]); setCurrentAns(null);
+    setTimer(T); setRunning(true);
+  };
+
+  const doAnswer = (val) => {
+    setCurrentAns(val); setRunning(false);
+    setTimeout(() => setPhase("reveal"), 400);
+  };
+
+  const nextQuestion = () => {
+    const saved = [...answers, { q:QUESTIONS[qi].text, cat:QUESTIONS[qi].cat, ans:currentAns }];
+    setAnswers(saved);
+    setCurrentAns(null);
+    if(qi < QUESTIONS.length-1) {
+      setQi(qi+1); setTimer(T); setRunning(true); setPhase("question");
+    } else {
+      setPhase("done");
+    }
+  };
+
+  const q = QUESTIONS[qi];
+  const th = q ? CAT[q.cat] : CAT.fun;
+  const pct = timer/T;
+  const circ = 2*Math.PI*52;
+  const allAns = phase==="done" ? [...answers, {q:q?.text, cat:q?.cat, ans:currentAns}] : answers;
+
+  return (
+    <div className="root">
+
+      {phase==="home" && (
+        <div className="scr center">
+          <div className="glow"/>
+          <div className="fade-up">
+            <div className="logo">💔</div>
+            <h1 className="ttl">THE<br/>BREAK UP<br/>GAME</h1>
+            <div className="line"/>
+            <p className="tag">24 questions · 15 seconds · no lying</p>
+            <p className="sub">Both of you open this on your phones.<br/>Answer each question, then reveal &amp; discuss on call before moving to the next.</p>
+            <button className="btn-main" onClick={startGame}><span>▶</span> Start Game</button>
+            <div className="steps">
+              <div className="stp"><b>1</b> Read question</div>
+              <div className="arr">→</div>
+              <div className="stp"><b>2</b> Answer in 15s</div>
+              <div className="arr">→</div>
+              <div className="stp"><b>3</b> Reveal &amp; talk</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {phase==="question" && (
+        <div className="scr center" key={"q"+qi}>
+          <div className="topbar">
+            <div className="prog"><div className="progf" style={{width:`${((qi+1)/QUESTIONS.length)*100}%`, background:th.color}}/></div>
+            <span className="qn">{qi+1}<span className="qd">/{QUESTIONS.length}</span></span>
+          </div>
+          <div className="tmr">
+            <svg viewBox="0 0 112 112" className="tmr-svg">
+              <circle cx="56" cy="56" r="52" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="5"/>
+              <circle cx="56" cy="56" r="52" fill="none"
+                stroke={timer<=3?"#FF3B30":th.color}
+                strokeWidth="5" strokeLinecap="round"
+                strokeDasharray={circ} strokeDashoffset={circ*(1-pct)}
+                transform="rotate(-90 56 56)" className="arc"/>
+            </svg>
+            <span className={`tmr-n${timer<=3?" red":""}`}>{timer}</span>
+          </div>
+          <div className="pill" style={{background:`${th.color}18`, borderColor:`${th.color}40`}}>
+            {th.emoji} <span style={{color:th.color}}>{th.label}</span>
+          </div>
+          <div className="qcard fade-up">
+            <p className="qtxt">{q.text}</p>
+          </div>
+          <div className="abtn">
+            <button className="by" onClick={()=>doAnswer("YES")} disabled={currentAns!==null}>✓ YES</button>
+            <button className="bn" onClick={()=>doAnswer("NO")} disabled={currentAns!==null}>✗ NO</button>
+          </div>
+          {timer===0 && currentAns===null && (
+            <button className="skip" onClick={()=>doAnswer("SKIP")}>Time's up — Skip →</button>
+          )}
+          {currentAns!==null && (
+            <div className="locked">{currentAns==="YES"?"✓":"✗"} Locked in</div>
+          )}
+        </div>
+      )}
+
+      {phase==="reveal" && (
+        <div className="scr center" key={"r"+qi}>
+          <p className="qn" style={{marginBottom:8}}>Question {qi+1}<span className="qd"> of {QUESTIONS.length}</span></p>
+          <div className="pill" style={{background:`${th.color}18`, borderColor:`${th.color}40`, marginBottom:20}}>
+            {th.emoji} <span style={{color:th.color}}>{th.label}</span>
+          </div>
+          <div className="rcard fade-up">
+            <p className="rqtxt">{q.text}</p>
+            <div className="rdiv" style={{background:th.color}}/>
+            <div className={`rans ${currentAns==="YES"?"ry":currentAns==="NO"?"rn":"rs"}`}>{currentAns}</div>
+          </div>
+          <p className="rtip">💬 Share your answer on call, then tap next</p>
+          <button className="btn-main" style={{background:`linear-gradient(135deg,${th.color},${th.color}cc)`}} onClick={nextQuestion}>
+            {qi < QUESTIONS.length-1 ? "Next Question →" : "See Results 🎉"}
+          </button>
+        </div>
+      )}
+
+      {phase==="done" && (
+        <div className="scr done-scr">
+          <div className="fade-up" style={{textAlign:"center", width:"100%", maxWidth:420}}>
+            <div style={{fontSize:52}}>💕</div>
+            <h2 className="done-t">Game Over!</h2>
+            <p className="done-s">You answered all {QUESTIONS.length} questions.</p>
+            <div className="chips">
+              <span className="chip cy">{allAns.filter(a=>a.ans==="YES").length} Yes</span>
+              <span className="chip cn">{allAns.filter(a=>a.ans==="NO").length} No</span>
+              <span className="chip cs">{allAns.filter(a=>a.ans==="SKIP").length} Skip</span>
+            </div>
+            <div className="recap">
+              {allAns.map((a, i) => {
+                const c = CAT[a.cat];
+                return (
+                  <div key={i} className="recap-row">
+                    <span className="recap-n">{i+1}</span>
+                    <span className="recap-e">{c?.emoji}</span>
+                    <span className="recap-q">{a.q}</span>
+                    <span className={`recap-a ${a.ans==="YES"?"ry":a.ans==="NO"?"rn":"rs"}`}>{a.ans}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <button className="btn-main" style={{marginTop:24, marginBottom:40}} onClick={()=>setPhase("home")}>Play Again</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
